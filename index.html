@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050712" />
+    <meta name="description" content="TTG-I — Titan Triangle Gateway exploration and research lab." />
+    <title>TTG-I — Gateway Research Lab</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="topbar">
+        <a class="wordmark" href="#" aria-label="TTG-I home">TTG<span> / </span>I</a>
+        <div class="topmeta">EXPLORATION LAB <i></i> EXPERIMENT 001</div>
+        <button id="soundToggle" class="quiet-button" type="button" aria-pressed="false">SOUND OFF</button>
+      </div>
+      <main>
+        <section class="intro">
+          <p class="eyebrow">TITAN TRIANGLE GATEWAY · IDEAS</p>
+          <h1>Beyond the<br><em>known route.</em></h1>
+          <p class="lede">An interactive laboratory for exploring triangular gateway geometry, field interactions and speculative transportation concepts.</p>
+          <div class="actions">
+            <button id="enterButton" class="primary-button" type="button">ENTER THE GATEWAY <span>↗</span></button>
+            <button id="resetButton" class="text-button" type="button">RESET EXPERIMENT</button>
+          </div>
+          <div class="statusline"><span class="pulse"></span><span id="statusText">GATEWAY STANDBY</span><span class="status-divider">/</span><span id="saveText">LOCAL STATE READY</span></div>
+        </section>
+        <section class="viewport" aria-label="Interactive triangular gateway visualization">
+          <div class="viewport-label">FIELD VISUALIZATION <span>01 — TRIAD CONFIGURATION</span></div>
+          <div id="scene"></div>
+          <div class="scene-hint">DRAG TO ROTATE <b>·</b> SCROLL TO APPROACH <b>·</b> CLICK THE GATE TO ACTIVATE</div>
+          <div class="readout"><span>FIELD COHERENCE</span><strong id="coherence">00.0%</strong><small>ILLUSTRATIVE VALUE</small></div>
+        </section>
+      </main>
+      <section class="lower">
+        <article>
+          <p class="eyebrow">01 / THE STRUCTURE</p>
+          <h2>Three points.<br>One passage.</h2>
+          <p>A modular triangular frame is the visual starting point for TTG. Each vertex represents a field node; the edges represent possible pathways for energy distribution and control.</p>
+        </article>
+        <article>
+          <p class="eyebrow">02 / THE HYPOTHESIS</p>
+          <h2>Change the<br>route geometry.</h2>
+          <p>Our speculative transportation concept explores whether a controlled gateway could represent a shortcut between locations. No faster-than-light or spacetime effects are assumed to be physically demonstrated.</p>
+        </article>
+        <article>
+          <p class="eyebrow">03 / THE METHOD</p>
+          <h2>Visualize.<br>Question. Test.</h2>
+          <p>Separate visual storytelling from measurable engineering. Every future experiment should record assumptions, variables, evidence and what remains unknown.</p>
+        </article>
+      </section>
+      <footer><span>TTG-I · TITAN TRIANGLE GATEWAY IDEAS</span><span>AN OPEN-ENDED PUBLIC EXPERIMENT</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
