@@ -76,6 +76,7 @@ Every future research note should distinguish established science, engineering q
 The proposed Place Signature v0.1 separates visit conditions (including UV and air quality), habitat observations, access and permissions, and non-actionable neutrino/particle-physics context.
 
 - [Place Signature specification](docs/PLACE-SIGNATURE.md)
+- [Reconnaissance Probe concept](docs/RECONNAISSANCE-PROBE.md) — scout-first planetary survey and low-impact Earth-scale field analogue.
 - [Field Observation Protocol](docs/FIELD-OBSERVATION-PROTOCOL.md)
 - [Place Signature JSON Schema](docs/place-signature.schema.json)
 
