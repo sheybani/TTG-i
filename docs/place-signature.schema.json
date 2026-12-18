@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sheybani/TTG-i/blob/main/docs/place-signature.schema.json",
+  "title": "TTG-I Place Signature",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "place_id",
+    "display_name",
+    "visit_conditions",
+    "habitat",
+    "permissions",
+    "particle_context",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "place_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location_precision": {
+      "enum": [
+        "country",
+        "region",
+        "city",
+        "park-level",
+        "route-level",
+        "exact-private"
+      ]
+    },
+    "visit_conditions": {
+      "type": "object",
+      "properties": {
+        "uvlevel": {
+          "$ref": "#/$defs/measurement"
+        },
+        "airquality": {
+          "$ref": "#/$defs/measurement"
+        },
+        "temperature": {
+          "$ref": "#/$defs/measurement"
+        },
+        "feels_like": {
+          "$ref": "#/$defs/measurement"
+        },
+        "wind": {
+          "$ref": "#/$defs/measurement"
+        },
+        "precipitation": {
+          "$ref": "#/$defs/measurement"
+        },
+        "humidity": {
+          "$ref": "#/$defs/measurement"
+        },
+        "shadelevel": {
+          "$ref": "#/$defs/measurement"
+        },
+        "crowdlevel": {
+          "$ref": "#/$defs/measurement"
+        },
+        "noiselevel": {
+          "$ref": "#/$defs/measurement"
+        }
+      },
+      "additionalProperties": true
+    },
+    "habitat": {
+      "type": "object",
+      "properties": {
+        "habitat_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "enum": [
+            "observation_only",
+            "fallen_material_only_if_permitted",
+            "collection_by_permission",
+            "collection_prohibited",
+            "unknown_check_with_manager"
+          ]
+        }
+      },
+      "required": [
+        "collection"
+      ],
+      "additionalProperties": true
+    },
+    "particle_context": {
+      "type": "object",
+      "required": [
+        "status",
+        "is_personal_exposure_metric",
+        "is_visit_safety_input"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "general_background",
+            "event_alert_available",
+            "specialized_measurement",
+            "unknown"
+          ]
+        },
+        "is_personal_exposure_metric": {
+          "const": false
+        },
+        "is_visit_safety_input": {
+          "const": false
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "sky_direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "energy_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interpretation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "retrieved_at"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "last_reviewed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "required": [
+        "value",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "forecast",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
