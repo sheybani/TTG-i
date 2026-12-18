@@ -69,3 +69,14 @@ The app can be deployed to Vercel or Cloudflare Pages without depending on eithe
 ## Evidence discipline
 
 Every future research note should distinguish established science, engineering questions, hypotheses, speculative concepts, and fictional visualization. Visual animation and UI readouts are not measurements or evidence of physical feasibility.
+
+
+## Place Signature and fieldwork
+
+The proposed Place Signature v0.1 separates visit conditions (including UV and air quality), habitat observations, access and permissions, and non-actionable neutrino/particle-physics context.
+
+- [Place Signature specification](docs/PLACE-SIGNATURE.md)
+- [Field Observation Protocol](docs/FIELD-OBSERVATION-PROTOCOL.md)
+- [Place Signature JSON Schema](docs/place-signature.schema.json)
+
+These are research and design artifacts, not yet integrated into Navid.win or a live field-planning service.
